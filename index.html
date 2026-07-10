@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>War Machine Hybrid - Web</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: #070E20;
+      color: #fff;
+      padding: 0 12px 80px;
+      min-height: 100vh;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    .header {
+      background: #F25C05;
+      border-radius: 0 0 16px 16px;
+      padding: 16px 12px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header .premium-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #FFF099, #E5A93B, #FFD700, #F3E5AB, #D4AF37);
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 2px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .header h1 { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .header p { font-weight: 700; font-size: 13px; opacity: 0.95; margin-top: 2px; }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      color: #1F2937;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .card-orange { border-color: #F25C05; }
+    .card-blue { border-color: #00A8FF; background: #101932; color: #fff; }
+    .card-white { border-color: #00A8FF; background: #fff; color: #1F2937; }
+    .card-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      font-family: 'Courier New', monospace;
+    }
+    .card-orange .card-title { color: #F25C05; }
+    .card-blue .card-title { color: #00A8FF; }
+    .card-white .card-title { color: #00A8FF; }
+    label { font-weight: 600; font-size: 13px; display: block; margin: 6px 0 2px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #ccc;
+      font-size: 14px;
+      background: #fff;
+      color: #1F2937;
+      transition: border 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #F25C05; }
+    textarea { resize: vertical; font-family: inherit; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1; min-width: 120px; }
+    .row .shrink { flex: 0 1 auto; }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #6C757D;
+      color: #fff;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #F25C05; }
+    .btn-primary:hover:not(:disabled) { background: #d44f04; }
+    .btn-blue { background: #00A8FF; }
+    .btn-blue:hover:not(:disabled) { background: #0090d6; }
+    .btn-green { background: #22C55E; }
+    .btn-green:hover:not(:disabled) { background: #1a9e4a; }
+    .btn-red { background: #EF4444; }
+    .btn-red:hover:not(:disabled) { background: #c93030; }
+    .btn-block { width: 100%; justify-content: center; }
+    .image-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+    .image-item {
+      background: #101932;
+      border-radius: 10px;
+      border: 1px solid #4B5563;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .image-thumb {
+      width: 100px;
+      height: 100px;
+      background: #1F2937;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      border: 2px solid #4B5563;
+      cursor: pointer;
+    }
+    .image-thumb img, .image-thumb canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .image-thumb .badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: rgba(79,70,229,0.85);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 0 0 0 4px;
+    }
+    .image-thumb .badge.svg { background: rgba(15,118,110,0.85); }
+    .image-meta { flex: 1; min-width: 200px; }
+    .image-meta .row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+    .image-meta .row-actions .btn { font-size: 11px; padding: 6px 12px; }
+    .image-meta input, .image-meta textarea {
+      background: #0F172A;
+      color: #22C55E;
+      border-color: #4B5563;
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+    .image-meta input:focus, .image-meta textarea:focus { border-color: #22C55E; }
+    .image-meta textarea { height: 50px; }
+    .checkbox-wrap { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .checkbox-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: #00A8FF; }
+    .progress-wrap { margin-top: 12px; }
+    .progress-bar { height: 8px; border-radius: 4px; background: #E5E7EB; overflow: hidden; }
+    .progress-bar .fill { height: 100%; width: 0%; background: #22C55E; transition: width 0.3s; }
+    .progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+    .mode-group { display: flex; gap: 8px; margin: 8px 0; }
+    .mode-group .btn { flex: 1; }
+    .footer {
+      background: #F25C05;
+      padding: 12px;
+      text-align: center;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 10px;
+      margin-top: 24px;
+    }
+    .footer a { color: #fff; font-weight: 700; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .image-item { flex-direction: column; align-items: stretch; }
+      .image-thumb { width: 100%; height: auto; aspect-ratio: 1/1; }
+      .row { flex-direction: column; }
+      .row .shrink { width: 100%; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #F25C05; border-radius: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2937;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+  <div id="toast" class="toast"></div>
+  <header class="header">
+    <div class="premium-badge">★ PREMIUM ★</div>
+    <h1>WAR MACHINE HYBRID</h1>
+    <p>Inject Metadata + Auto Metadata</p>
+  </header>
+
+  <!-- CARD AUTO METADATA -->
+  <div class="card card-orange">
+    <div class="card-title">AUTO METADATA AI</div>
+    <div class="row" style="margin-bottom:8px;">
+      <div style="flex:2;">
+        <label style="margin:0;font-size:12px;">Model Aktif</label>
+        <select id="modelSelect" style="font-weight:bold;"></select>
+      </div>
+      <div style="flex:1;text-align:right;">
+        <button class="btn btn-primary" id="changeModelBtn" style="font-size:11px;padding:6px 12px;">Ganti Model</button>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>API Key <span id="providerLabel">Gemini</span></label>
+      <div class="row">
+        <input type="password" id="apiKeyInput" placeholder="Masukkan API Key..." style="flex:3;" />
+        <button class="btn btn-blue" id="toggleApiKeyBtn" style="flex:0 0 40px;">👁</button>
+        <button class="btn btn-primary" id="saveApiBtn" style="flex:1;">SAVE API</button>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <label style="font-size:12px;">Title Limit: <span id="titleLimitVal">200</span></label>
+      <input type="range" id="titleLimitSlider" min="50" max="200" value="200" style="width:100%;" />
+      <label style="font-size:12px;">Desc Limit: <span id="descLimitVal">200</span></label>
+      <input type="range" id="descLimitSlider" min="100" max="300" value="200" style="width:100%;" />
+      <label style="font-size:12px;">Keywords: <span id="keywordsLimitVal">49</span></label>
+      <input type="range" id="keywordsLimitSlider" min="10" max="50" value="49" style="width:100%;" />
+    </div>
+    <input type="text" id="blacklistInput" placeholder="Blacklist words (ex: vector, illustration)" style="margin-top:8px;" />
+    <textarea id="conceptInput" rows="2" placeholder="Kata Kunci Inti / Deskripsi Singkat" style="margin-top:6px;"></textarea>
+    <button class="btn btn-primary btn-block" id="generateMetaBtn" style="margin-top:10px;height:44px;font-size:14px;">
+      <span class="material-icons">auto_awesome</span> GENERATE METADATA
+    </button>
+    <div style="margin-top:12px;background:#F3F4F6;padding:10px;border-radius:6px;font-size:11px;color:#4B5563;">
+      <strong>Petunjuk:</strong><br>
+      1. Pilih AI Provider & masukkan API Key, klik SAVE API.<br>
+      2. Tulis konsep atau pilih satu gambar di galeri, lalu GENERATE.<br>
+      3. Gemini dapat menganalisis gambar secara langsung (centang satu gambar).
+    </div>
+  </div>
+
+  <!-- CARD METADATA INJECTOR -->
+  <div class="card card-blue">
+    <div class="card-title">METADATA INJECTOR</div>
+    <div class="mode-group">
+      <button class="btn btn-blue" data-mode="SINGLE" style="flex:1;">Single</button>
+      <button class="btn btn-blue" data-mode="MULTI" style="flex:1;">Multi</button>
+      <button class="btn btn-blue" data-mode="ALL" style="flex:1;">ALL</button>
+    </div>
+    <div class="row" style="background:#0F172A;border-radius:8px;padding:10px;margin-top:8px;border:1px solid #4B5563;">
+      <button class="btn btn-primary" id="uploadBtn"><span class="material-icons">cloud_upload</span> Upload Image</button>
+      <span id="imageCounter" style="font-weight:700;font-family:monospace;font-size:14px;color:#fff;">0 Images : 0 Selected</span>
+    </div>
+    <div id="imageGrid" class="image-grid" style="margin-top:12px;"></div>
+    <div id="injectorActions" style="display:none;margin-top:16px;">
+      <button class="btn btn-green btn-block" id="injectAllBtn">INJECT ALL</button>
+      <button class="btn btn-blue btn-block" id="downloadAllBtn" style="margin-top:6px;">DOWNLOAD ALL</button>
+      <div class="row" style="margin-top:6px;">
+        <button class="btn btn-red" id="deleteSelectedBtn" style="flex:1;">Hapus Terpilih</button>
+        <button class="btn" id="clearAllBtn" style="flex:1;background:#6B7280;">Clear All Images</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="fill" id="progressFill" style="width:0%;"></div></div>
+      <div class="progress-label" id="progressLabel">Injection Ready</div>
+    </div>
+  </div>
+
+  <!-- CARD METADATA INPUT -->
+  <div class="card card-white">
+    <div class="card-title">METADATA INPUT</div>
+    <input type="text" id="titleInput" placeholder="Title (Judul)" />
+    <textarea id="descInput" rows="3" placeholder="Description (Deskripsi)" style="margin-top:8px;"></textarea>
+    <textarea id="keywordsInput" rows="4" placeholder="Keywords (pisahkan dengan koma)" style="margin-top:8px;"></textarea>
+    <input type="text" id="creatorInput" placeholder="Creator / Author" style="margin-top:8px;" />
+    <div class="row" style="margin-top:12px;">
+      <button class="btn btn-green" id="injectBtn" style="flex:1;">INJECT</button>
+      <button class="btn btn-blue" id="downloadBtn" style="flex:1;">DOWNLOAD</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <a href="https://masbonet.blogspot.com/?m=1" target="_blank">www.masbonet.com</a>
+      <span> • Designed by Irwan Setiadi • </span>
+      <a href="#" id="privacyLink">Privacy Policy</a>
+      <span> • war machine hybrid web v2.0</span>
+    </div>
+  </footer>
+</div>
+
+<!-- PRIVACY OVERLAY -->
+<div id="privacyOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:999;padding:20px;overflow-y:auto;align-items:center;justify-content:center;">
+  <div style="max-width:600px;margin:auto;background:#1C2541;border-radius:16px;padding:24px;color:#CBD5E1;border:1px solid #3A506B;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="color:#5BC0BE;">PRIVACY POLICY</h2>
+      <button id="closePrivacyBtn" style="background:none;border:none;color:#6FFFE9;font-size:24px;cursor:pointer;">&times;</button>
+    </div>
+    <div style="font-size:14px;line-height:1.6;">
+      <p><strong>1. No Data Collection</strong><br>War Machine Hybrid tidak mengumpulkan, menyimpan, atau membagikan informasi pribadi.</p>
+      <p><strong>2. No Internet Required</strong><br>Aplikasi berfungsi sepenuhnya offline (kecuali API key untuk AI).</p>
+      <p><strong>3. Permissions</strong><br>Hanya akses file untuk membaca/menulis gambar yang dipilih. Semua pemrosesan lokal.</p>
+      <p><strong>4. Third-Party</strong><br>Tidak ada SDK analitik atau iklan.</p>
+      <p><strong>5. Contact</strong><br>Email: irwansetiadi46@gmail.com</p>
+    </div>
+    <button class="btn btn-primary btn-block" id="closePrivacyBtn2" style="margin-top:16px;">Tutup</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  WAR MACHINE HYBRID — WEB VERSION (ONLINE ONLY)
+// ============================================================
+
+// ---------- STATE ----------
+const state = {
+  images: [],
+  selectionMode: 'MULTI',
+  title: '',
+  description: '',
+  keywords: '',
+  creator: '',
+  groqKey: '',
+  geminiKey: '',
+  selectedProvider: 'Gemini',
+  selectedModel: 'gemini-2.5-flash',
+  promptConcept: '',
+  isGenerating: false,
+  isInjecting: false,
+  isDownloading: false,
+  titleCharLimit: 200,
+  descCharLimit: 200,
+  keywordsLimit: 49,
+  blacklistWords: '',
+  nextId: 1,
+};
+
+// ---------- DOM refs ----------
+const $ = id => document.getElementById(id);
+const toastEl = $('toast');
+let toastTimer = null;
+function showToast(msg, dur = 3000) {
+  if (toastTimer) { clearTimeout(toastTimer); toastEl.classList.remove('show'); }
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), dur);
+}
+
+// ---------- Helper functions ----------
+function base64ToArrayBuffer(b64) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i=0; i<len; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let binary = '';
+  for (let i=0; i<bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+function escapeXml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+}
+
+// ---------- EPS Renderer ----------
+function renderEpsToCanvas(epsText, canvas, maxSize=512) {
+  let bbox = [0,0,4000,4000];
+  const bm = epsText.match(/%%BoundingBox:\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/);
+  if (bm) bbox = bm.slice(1).map(Number);
+  const [llx,lly,urx,ury] = bbox;
+  const origW = urx - llx || 512;
+  const origH = ury - lly || 512;
+  const scale = Math.min(maxSize / Math.max(origW, origH), 1);
+  const w = Math.max(1, Math.floor(origW * scale));
+  const h = Math.max(1, Math.floor(origH * scale));
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h);
+  const lines = epsText.split('\n');
+  let path = new Path2D();
+  let color = '#000000';
+  const numRe = /(-?\d+(?:\.\d+)?)/g;
+  for (let line of lines) {
+    line = line.trim();
+    if (!line || line.startsWith('%')) continue;
+    if (line.startsWith('newpath')) { path = new Path2D(); continue; }
+    if (line.endsWith('moveto')) {
+      const nums = line.match(numRe);
+      if (nums && nums.length>=2) {
+        const x = parseFloat(nums[0]) * scale;
+        const y = (origH - parseFloat(nums[1])) * scale;
+        path.moveTo(x,y);
+      }
+      continue;
+    }
+    if (line.endsWith('lineto')) {
+      const nums = line.match(numRe);
+      if (nums && nums.length>=2) {
+        const x = parseFloat(nums[0]) * scale;
+        const y = (origH - parseFloat(nums[1])) * scale;
+        path.lineTo(x,y);
+      }
+      continue;
+    }
+    if (line.endsWith('curveto')) {
+      const nums = line.match(numRe);
+      if (nums && nums.length>=6) {
+        const cp1x = parseFloat(nums[0])*scale, cp1y = (origH-parseFloat(nums[1]))*scale;
+        const cp2x = parseFloat(nums[2])*scale, cp2y = (origH-parseFloat(nums[3]))*scale;
+        const x = parseFloat(nums[4])*scale, y = (origH-parseFloat(nums[5]))*scale;
+        path.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,x,y);
+      }
+      continue;
+    }
+    if (line === 'closepath') { path.closePath(); continue; }
+    if (line.endsWith('setrgbcolor')) {
+      const nums = line.match(numRe);
+      if (nums && nums.length>=3) {
+        const r = Math.round(parseFloat(nums[0])*255);
+        const g = Math.round(parseFloat(nums[1])*255);
+        const b = Math.round(parseFloat(nums[2])*255);
+        color = `rgb(${r},${g},${b})`;
+      }
+      continue;
+    }
+    if (line === 'fill') { ctx.fillStyle = color; ctx.fill(path); continue; }
+  }
+  return canvas;
+}
+
+// ---------- SVG Renderer ----------
+function renderSvgToCanvas(svgText, canvas, maxSize=512) {
+  return new Promise((resolve) => {
+    const blob = new Blob([svgText], {type:'image/svg+xml'});
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const ratio = Math.min(maxSize/img.width, maxSize/img.height, 1);
+      canvas.width = Math.round(img.width*ratio);
+      canvas.height = Math.round(img.height*ratio);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas);
+    };
+    img.onerror = () => {
+      canvas.width = maxSize; canvas.height = maxSize;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,maxSize,maxSize);
+      ctx.fillStyle='#666'; ctx.font='14px sans-serif';
+      ctx.fillText('SVG preview failed',10,30);
+      resolve(canvas);
+    };
+    img.src = url;
+  });
+}
+
+// ---------- XMP Parser / Injector ----------
+function parseXmpFromJpeg(buf) {
+  const data = new Uint8Array(buf);
+  if (data.length<4 || data[0]!==0xFF || data[1]!==0xD8) return null;
+  let offset=2;
+  const sig = 'http://ns.adobe.com/xap/1.0/\0';
+  const sigBytes = new TextEncoder().encode(sig);
+  while (offset < data.length) {
+    if (offset+1>=data.length) break;
+    if (data[offset]!==0xFF) { offset++; continue; }
+    const marker = data[offset+1];
+    if (marker===0x00 || marker===0xFF) { offset+=2; continue; }
+    if (marker===0xD9 || marker===0xDA) break;
+    if (offset+3>=data.length) break;
+    const segLen = (data[offset+2]<<8) | data[offset+3];
+    if (marker===0xE1) {
+      let match=true;
+      for (let i=0;i<sigBytes.length;i++) if (data[offset+4+i]!==sigBytes[i]) { match=false; break; }
+      if (match) {
+        const start = offset+4+sigBytes.length;
+        const end = start + segLen - 2 - sigBytes.length;
+        if (end <= data.length) {
+          const xmpBytes = data.slice(start,end);
+          return new TextDecoder('utf-8').decode(xmpBytes);
+        }
+      }
+    }
+    offset += 2 + segLen;
+  }
+  return null;
+}
+function injectXmpIntoJpeg(buf, xmpXml) {
+  const data = new Uint8Array(buf);
+  if (data.length<4 || data[0]!==0xFF || data[1]!==0xD8) return buf;
+  const sig = 'http://ns.adobe.com/xap/1.0/\0';
+  const sigBytes = new TextEncoder().encode(sig);
+  const xmpBytes = new TextEncoder().encode(xmpXml);
+  const segLen = 2 + sigBytes.length + xmpBytes.length;
+  const seg = new Uint8Array([0xFF,0xE1,(segLen>>8)&0xFF,segLen&0xFF,...sigBytes,...xmpBytes]);
+  let offset=2;
+  while (offset<data.length) {
+    if (offset+1>=data.length) break;
+    if (data[offset]!==0xFF) { offset++; continue; }
+    const marker = data[offset+1];
+    if (marker===0x00 || marker===0xFF) { offset+=2; continue; }
+    if (marker===0xD9 || marker===0xDA) break;
+    if (offset+3>=data.length) break;
+    const len = (data[offset+2]<<8) | data[offset+3];
+    if (marker===0xE1) {
+      let match=true;
+      for (let i=0;i<sigBytes.length;i++) if (data[offset+4+i]!==sigBytes[i]) { match=false; break; }
+      if (match) {
+        const newBuf = new Uint8Array(data.length - (2+len) + seg.length);
+        newBuf.set(data.slice(0,offset),0);
+        newBuf.set(seg,offset);
+        newBuf.set(data.slice(offset+2+len), offset+seg.length);
+        return newBuf.buffer;
+      }
+      offset += 2+len;
+    } else { offset += 2+len; }
+  }
+  const newBuf = new Uint8Array(data.length + seg.length);
+  newBuf.set(data.slice(0,2),0);
+  newBuf.set(seg,2);
+  newBuf.set(data.slice(2), 2+seg.length);
+  return newBuf.buffer;
+}
+function parseXmpFromPng(buf) {
+  const data = new Uint8Array(buf);
+  if (data.length<8) return null;
+  const pngSig = [137,80,78,71,13,10,26,10];
+  for (let i=0;i<8;i++) if (data[i]!==pngSig[i]) return null;
+  let offset=8;
+  const kw = 'XML:com.adobe.xmp\0';
+  const kwBytes = new TextEncoder().encode(kw);
+  while (offset<data.length) {
+    if (offset+8>data.length) break;
+    const len = (data[offset]<<24)|(data[offset+1]<<16)|(data[offset+2]<<8)|data[offset+3];
+    const type = String.fromCharCode(data[offset+4],data[offset+5],data[offset+6],data[offset+7]);
+    if (type==='iTXt' && offset+8+kwBytes.length<=data.length) {
+      let match=true;
+      for (let i=0;i<kwBytes.length;i++) if (data[offset+8+i]!==kwBytes[i]) { match=false; break; }
+      if (match) {
+        let pos = offset+8+kwBytes.length;
+        let nullCount=0;
+        while (pos<offset+8+len && nullCount<3) { if (data[pos]===0) nullCount++; pos++; }
+        const textLen = offset+8+len - pos;
+        if (textLen>0) {
+          const xmpBytes = data.slice(pos,pos+textLen);
+          return new TextDecoder('utf-8').decode(xmpBytes);
+        }
+      }
+    }
+    offset += 4+4+len+4;
+  }
+  return null;
+}
+function injectXmpIntoPng(buf, xmpXml) {
+  const data = new Uint8Array(buf);
+  if (data.length<8) return buf;
+  const pngSig=[137,80,78,71,13,10,26,10];
+  for (let i=0;i<8;i++) if (data[i]!==pngSig[i]) return buf;
+  const kw='XML:com.adobe.xmp\0';
+  const kwBytes=new TextEncoder().encode(kw);
+  const xmpBytes=new TextEncoder().encode(xmpXml);
+  const chunkData=new Uint8Array([...kwBytes,0,0,0,...xmpBytes]);
+  const chunkLen=chunkData.length;
+  const chunkType=new TextEncoder().encode('iTXt');
+  function crc32(d) {
+    let crc=0xFFFFFFFF;
+    for (let i=0;i<d.length;i++) { crc ^= d[i]; for (let j=0;j<8;j++) { if (crc&1) crc=(crc>>>1)^0xEDB88320; else crc>>>=1; } }
+    return (crc^0xFFFFFFFF)>>>0;
+  }
+  const crcVal=crc32(new Uint8Array([...chunkType,...chunkData]));
+  const chunk=new Uint8Array(4+4+chunkData.length+4);
+  chunk.set([(chunkLen>>24)&0xFF,(chunkLen>>16)&0xFF,(chunkLen>>8)&0xFF,chunkLen&0xFF],0);
+  chunk.set(chunkType,4);
+  chunk.set(chunkData,8);
+  chunk.set([(crcVal>>24)&0xFF,(crcVal>>16)&0xFF,(crcVal>>8)&0xFF,crcVal&0xFF], 8+chunkData.length);
+  let offset=8, inserted=false;
+  const out=[];
+  out.push(...data.slice(0,8));
+  while (offset<data.length) {
+    if (offset+8>data.length) { out.push(...data.slice(offset)); break; }
+    const len=(data[offset]<<24)|(data[offset+1]<<16)|(data[offset+2]<<8)|data[offset+3];
+    const type=String.fromCharCode(data[offset+4],data[offset+5],data[offset+6],data[offset+7]);
+    const start=offset, end=offset+4+4+len+4;
+    if (type==='iTXt' && offset+8+kwBytes.length<=data.length) {
+      let match=true;
+      for (let i=0;i<kwBytes.length;i++) if (data[offset+8+i]!==kwBytes[i]) { match=false; break; }
+      if (match) { out.push(...chunk); offset=end; inserted=true; continue; }
+    }
+    if (type==='IHDR' && !inserted) { out.push(...data.slice(start,end)); out.push(...chunk); inserted=true; offset=end; continue; }
+    out.push(...data.slice(start,end));
+    offset=end;
+  }
+  return new Uint8Array(out).buffer;
+}
+function injectXmpIntoEps(text, xmpXml) {
+  const endMarker = '%  &&end XMP packet marker&&';
+  const inj = `%ADOBeginClientInjection: PageSetup End "AI11EPS"
+/currentdistillerparams where
+{pop currentdistillerparams /CoreDistVersion get 5000 lt} {true} ifelse
+{ userdict /AI11_PDFMark5 /cleartomark load put
+  userdict /AI11_ReadMetadata_PDFMark5 {flushfile cleartomark } bind put}
+{ userdict /AI11_PDFMark5 /pdfmark load put
+  userdict /AI11_ReadMetadata_PDFMark5 {/PUT pdfmark} bind put } ifelse
+[/NamespacePush AI11_PDFMark5
+[/_objdef {vector_design_metadata_stream} /type /stream /OBJ AI11_PDFMark5
+[{vector_design_metadata_stream}
+currentfile 0 (${endMarker})
+/SubFileDecode filter AI11_ReadMetadata_PDFMark5
+${xmpXml}
+${endMarker}
+[{vector_design_metadata_stream}
+<</Type /Metadata /Subtype /XML>>
+/PUT AI11_PDFMark5
+[/Document
+1 dict begin /Metadata {vector_design_metadata_stream} def
+currentdict end /BDC AI11_PDFMark5
+%ADOEndClientInjection: PageSetup End "AI11EPS"
+`;
+  let lines = text.split('\n');
+  let idx = lines.findIndex(l => l.trim().startsWith('%%EndComments'));
+  if (idx !== -1) {
+    lines.splice(idx+1, 0, '%ADO_ContainsXMP: MainFirst');
+    lines.splice(idx+2, 0, ...inj.split('\n'));
+  } else {
+    const eof = lines.findIndex(l => l.trim() === '%%EOF');
+    if (eof !== -1) lines.splice(eof, 0, inj);
+    else lines.push(inj);
+  }
+  return lines.join('\n');
+}
+function injectXmpIntoSvg(text, xmpXml) {
+  const meta = `<metadata id="metadata-vector-engine">\n${xmpXml}\n</metadata>`;
+  const re = /<metadata[\s\S]*?<\/metadata>/;
+  if (re.test(text)) return text.replace(re, meta);
+  const svg = /(<svg[^>]*>)/;
+  return text.replace(svg, `$1\n${meta}`);
+}
+function generateXmpXml(title, desc, keywords, creator='') {
+  const t=escapeXml(title.trim()), d=escapeXml(desc.trim()), c=escapeXml(creator.trim());
+  const kw = keywords.map(k=>k.trim()).filter(k=>k).map(k=>`<rdf:li>${escapeXml(k)}</rdf:li>`).join('\n');
+  return `<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <dc:title><rdf:Alt><rdf:li xml:lang="x-default">${t}</rdf:li></rdf:Alt></dc:title>
+      <dc:description><rdf:Alt><rdf:li xml:lang="x-default">${d}</rdf:li></rdf:Alt></dc:description>
+      ${c ? `<dc:creator><rdf:Seq><rdf:li>${c}</rdf:li></rdf:Seq></dc:creator>` : ''}
+      <dc:subject><rdf:Bag>${kw}</rdf:Bag></dc:subject>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>`;
+}
+function parseXmpFromXml(xml) {
+  try {
+    const title = xml.match(/<dc:title>.*?<rdf:li[^>]*>(.*?)<\/rdf:li>/)?.[1] || '';
+    const desc = xml.match(/<dc:description>.*?<rdf:li[^>]*>(.*?)<\/rdf:li>/)?.[1] || '';
+    const keywords = [];
+    const kwMatches = xml.matchAll(/<rdf:li[^>]*>(.*?)<\/rdf:li>/g);
+    for (const m of kwMatches) {
+      const val = m[1].trim();
+      if (val && !val.includes('xml:lang')) keywords.push(val);
+    }
+    const creator = xml.match(/<dc:creator>.*?<rdf:li[^>]*>(.*?)<\/rdf:li>/)?.[1] || '';
+    return { title: title.trim(), description: desc.trim(), keywords: keywords.join(', '), creator: creator.trim() };
+  } catch(e) { return null; }
+}
+
+// ---------- AI API ----------
+async function callGemini(apiKey, model, prompt, imageBase64=null, mime='image/jpeg') {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  const parts = [{ text: prompt }];
+  if (imageBase64) parts.push({ inlineData: { mimeType: mime, data: imageBase64 } });
+  const body = { contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } };
+  const resp = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+  if (!resp.ok) throw new Error(`Gemini error ${resp.status}`);
+  const data = await resp.json();
+  return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+async function callGroq(apiKey, model, prompt) {
+  const url = 'https://api.groq.com/openai/v1/chat/completions';
+  const body = {
+    model,
+    messages: [
+      { role: 'system', content: 'You are an expert Microstock SEO Specialist. Output valid JSON.' },
+      { role: 'user', content: prompt }
+    ],
+    response_format: { type: 'json_object' }
+  };
+  const resp = await fetch(url, { method:'POST', headers:{'Authorization':`Bearer ${apiKey}`,'Content-Type':'application/json'}, body:JSON.stringify(body) });
+  if (!resp.ok) throw new Error(`Groq error ${resp.status}`);
+  const data = await resp.json();
+  return data?.choices?.[0]?.message?.content || '';
+}
+async function generateMetadata(concept, provider, apiKey, model, imageItem=null) {
+  const tLimit=state.titleCharLimit, dLimit=state.descCharLimit, kLimit=state.keywordsLimit;
+  const bl = state.blacklistWords;
+  const blInstr = bl ? `7. BLACKLIST WORDS: DO NOT include any of these words: ${bl}.` : '';
+  const sys = `You are an expert Microstock SEO Specialist. Generate Title, Description, Keywords.
+Strict:
+1. Language: English.
+2. Title max ${tLimit} chars.
+3. Description max ${dLimit} chars.
+4. Keywords exactly ${kLimit}, comma-separated, no spaces after comma.
+5. No redundant/contradictory terms.
+${blInstr}
+Output valid JSON: {"title":"...","description":"...","keywords":"k1,k2,k3"}`;
+  let user = `Concept: "${concept}"`;
+  if (imageItem) user = `Analyze this image (${imageItem.fileType}) and generate metadata.\nConcept hint: "${concept||'none'}"`;
+  const full = `${sys}\n\n${user}`;
+  let raw='';
+  if (provider==='Gemini') {
+    let b64=null, mime='image/jpeg';
+    if (imageItem && imageItem.previewBase64) { b64=imageItem.previewBase64; mime=imageItem.mimeType||'image/jpeg'; }
+    raw = await callGemini(apiKey, model, full, b64, mime);
+  } else {
+    raw = await callGroq(apiKey, model, full);
+  }
+  const match = raw.match(/\{[\s\S]*\}/);
+  if (!match) throw new Error('Invalid JSON');
+  const parsed = JSON.parse(match[0]);
+  return { title: parsed.title||'', description: parsed.description||'', keywords: parsed.keywords||'' };
+}
+
+// ---------- UI Rendering ----------
+const imageGrid = $('imageGrid');
+const imageCounter = $('imageCounter');
+
+function renderImages() {
+  if (state.images.length===0) {
+    imageGrid.innerHTML = `<div style="text-align:center;padding:40px 0;color:#999;font-family:monospace;">Belum ada file gambar.</div>`;
+    $('injectorActions').style.display = 'none';
+    updateCounter();
+    return;
+  }
+  $('injectorActions').style.display = 'block';
+  let html='';
+  for (const img of state.images) {
+    const sel = img.selected || false;
+    const hasMeta = img.hasMetadata || false;
+    const border = hasMeta ? '#22C55E' : '#4B5563';
+    const thumb = img.previewUrl ? `<img src="${img.previewUrl}" />` : (img.fileType==='eps'?'EPS':(img.fileType==='svg'?'SVG':''));
+    const badge = img.fileType==='eps' ? '<span class="badge">EPS</span>' : (img.fileType==='svg' ? '<span class="badge svg">SVG</span>' : '');
+    html += `
+      <div class="image-item" data-id="${img.id}">
+        <div class="image-thumb" style="border-color:${border};" onclick="toggleSelect(${img.id})">${thumb}${badge}</div>
+        <div class="image-meta">
+          <div class="checkbox-wrap">
+            <input type="checkbox" ${sel?'checked':''} onchange="toggleSelect(${img.id})" />
+            <span style="font-size:12px;color:#aaa;">${img.name}</span>
+          </div>
+          <input type="text" value="${escapeHtml(img.individualTitle)}" placeholder="Title" onchange="updateIndividual(${img.id},'title',this.value)" />
+          <textarea placeholder="Description" onchange="updateIndividual(${img.id},'description',this.value)">${escapeHtml(img.individualDescription)}</textarea>
+          <textarea placeholder="Keywords (koma)" onchange="updateIndividual(${img.id},'keywords',this.value)">${escapeHtml(img.individualKeywords)}</textarea>
+          <div class="row-actions">
+            <button class="btn btn-red" onclick="removeImage(${img.id})" style="padding:4px 8px;"><span class="material-icons" style="font-size:16px;">delete</span></button>
+            <button class="btn btn-blue" onclick="generateSingle(${img.id})" style="padding:4px 12px;">${img.isGenerating?'⏳':'GENERATE'}</button>
+            <button class="btn btn-green" onclick="injectSingle(${img.id})" style="padding:4px 12px;" ${img.isInjecting?'disabled':''}>${img.isInjecting?'⏳':'INJECT'}</button>
+            <button class="btn btn-primary" onclick="downloadSingle(${img.id})" style="padding:4px 8px;"><span class="material-icons" style="font-size:16px;">download</span></button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  imageGrid.innerHTML = html;
+  updateCounter();
+}
+function escapeHtml(s) { if (!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function updateCounter() {
+  const total=state.images.length, sel=state.images.filter(i=>i.selected).length;
+  imageCounter.textContent = `${total} Images : ${sel} Selected`;
+}
+function toggleSelect(id) {
+  const img = state.images.find(i=>i.id===id);
+  if (!img) return;
+  if (state.selectionMode==='ALL') { showToast('Mode ALL: semua terpilih otomatis'); return; }
+  img.selected = !img.selected;
+  if (state.selectionMode==='SINGLE') {
+    for (const o of state.images) if (o.id!==id) o.selected=false;
+  }
+  renderImages();
+  updateFormFromSelection();
+}
+function updateIndividual(id, field, value) {
+  const img = state.images.find(i=>i.id===id);
+  if (!img) return;
+  if (field==='title') img.individualTitle=value;
+  else if (field==='description') img.individualDescription=value;
+  else if (field==='keywords') img.individualKeywords=value;
+}
+function removeImage(id) {
+  state.images = state.images.filter(i=>i.id!==id);
+  renderImages();
+  updateFormFromSelection();
+}
+function updateFormFromSelection() {
+  const sel = state.images.filter(i=>i.selected);
+  if (sel.length===1) {
+    const img=sel[0];
+    if (!state.title && !state.description && !state.keywords) {
+      $('titleInput').value = img.individualTitle || '';
+      $('descInput').value = img.individualDescription || '';
+      $('keywordsInput').value = img.individualKeywords || '';
+    }
+  }
+}
+
+// Upload
+$('uploadBtn').addEventListener('click', ()=>{
+  const input = document.createElement('input');
+  input.type='file'; input.multiple=true; input.accept='image/*,.eps,.svg';
+  input.onchange = async (e)=>{
+    const files = input.files;
+    if (!files) return;
+    for (const file of files) await addImageFile(file);
+    renderImages(); updateFormFromSelection();
+  };
+  input.click();
+});
+async function addImageFile(file) {
+  const name=file.name, ext=name.split('.').pop().toLowerCase();
+  let fileType='jpeg';
+  if (ext==='png') fileType='png'; else if (ext==='eps') fileType='eps'; else if (ext==='svg') fileType='svg';
+  const bytes = await file.arrayBuffer();
+  const id = state.nextId++;
+  let previewUrl=null, previewBase64=null, mimeType=file.type;
+  if (fileType==='eps') {
+    const text = new TextDecoder('utf-8').decode(bytes);
+    const canvas = document.createElement('canvas');
+    renderEpsToCanvas(text, canvas, 512);
+    previewUrl = canvas.toDataURL('image/jpeg');
+    previewBase64 = previewUrl.split(',')[1];
+    mimeType = 'image/jpeg';
+  } else if (fileType==='svg') {
+    const text = new TextDecoder('utf-8').decode(bytes);
+    const canvas = document.createElement('canvas');
+    await renderSvgToCanvas(text, canvas, 512);
+    previewUrl = canvas.toDataURL('image/png');
+    previewBase64 = previewUrl.split(',')[1];
+    mimeType = 'image/png';
+  } else {
+    const reader = new FileReader();
+    const dataUrl = await new Promise(resolve => { reader.onload=()=>resolve(reader.result); reader.readAsDataURL(file); });
+    previewUrl = dataUrl;
+    previewBase64 = dataUrl.split(',')[1];
+    mimeType = file.type;
+  }
+  let xmpData=null, hasMeta=false;
+  try {
+    if (fileType==='jpeg') {
+      const xmpStr = parseXmpFromJpeg(bytes);
+      if (xmpStr) { const p=parseXmpFromXml(xmpStr); if (p) { xmpData=p; hasMeta=true; } }
+    } else if (fileType==='png') {
+      const xmpStr = parseXmpFromPng(bytes);
+      if (xmpStr) { const p=parseXmpFromXml(xmpStr); if (p) { xmpData=p; hasMeta=true; } }
+    } else if (fileType==='eps' || fileType==='svg') {
+      const text = new TextDecoder('utf-8').decode(bytes);
+      const m = text.match(/<x:xmpmeta[\s\S]*?<\/x:xmpmeta>/);
+      if (m) { const p=parseXmpFromXml(m[0]); if (p) { xmpData=p; hasMeta=true; } }
+    }
+  } catch(e) {}
+  const newImg = {
+    id, name, fileType, bytes, previewUrl, previewBase64, mimeType,
+    selected: state.selectionMode==='ALL' || false,
+    hasMetadata: hasMeta,
+    metadata: xmpData,
+    individualTitle: xmpData?.title || '',
+    individualDescription: xmpData?.description || '',
+    individualKeywords: xmpData?.keywords || '',
+    individualCreator: xmpData?.creator || '',
+    injectedBytes: null,
+    isGenerating: false,
+    isInjecting: false,
+  };
+  state.images.push(newImg);
+}
+
+// Mode selection
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', ()=>{
+    const mode = btn.dataset.mode;
+    state.selectionMode = mode;
+    document.querySelectorAll('[data-mode]').forEach(b => b.style.background='#00A8FF');
+    btn.style.background='#F25C05';
+    if (mode==='ALL') { for (const img of state.images) img.selected=true; }
+    else if (mode==='SINGLE') {
+      let first = state.images.find(i=>i.selected);
+      if (!first && state.images.length>0) first = state.images[0];
+      for (const img of state.images) img.selected = (img===first);
+    }
+    renderImages(); updateFormFromSelection();
+  });
+});
+document.querySelector('[data-mode="MULTI"]').style.background = '#F25C05';
+
+// Provider/Model
+const providerLabel = $('providerLabel');
+const modelSelect = $('modelSelect');
+const apiKeyInput = $('apiKeyInput');
+const saveApiBtn = $('saveApiBtn');
+const toggleApiKeyBtn = $('toggleApiKeyBtn');
+const models = { Gemini: ['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.5-pro','gemini-3.1-flash-lite','gemini-3.5-flash'], Groq: ['llama-3.3-70b-versatile'] };
+function populateModels(provider) {
+  modelSelect.innerHTML = '';
+  const list = models[provider] || [];
+  list.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value=m; opt.textContent=m;
+    if (m===state.selectedModel) opt.selected=true;
+    modelSelect.appendChild(opt);
+  });
+}
+populateModels('Gemini');
+modelSelect.addEventListener('change', ()=> state.selectedModel = modelSelect.value);
+$('changeModelBtn').addEventListener('click', ()=>{
+  const next = state.selectedProvider==='Gemini' ? 'Groq' : 'Gemini';
+  state.selectedProvider = next;
+  providerLabel.textContent = next;
+  populateModels(next);
+  apiKeyInput.value = next==='Gemini' ? state.geminiKey : state.groqKey;
+});
+toggleApiKeyBtn.addEventListener('click', ()=>{
+  apiKeyInput.type = apiKeyInput.type==='password' ? 'text' : 'password';
+});
+saveApiBtn.addEventListener('click', ()=>{
+  const key = apiKeyInput.value.trim();
+  if (!key) { showToast('Masukkan API Key'); return; }
+  if (state.selectedProvider==='Gemini') state.geminiKey = key;
+  else state.groqKey = key;
+  saveKeysToStorage();
+  showToast(`API Key ${state.selectedProvider} disimpan`);
+});
+function loadKeysFromStorage() {
+  const saved = JSON.parse(localStorage.getItem('wm_keys') || '{}');
+  state.geminiKey = saved.geminiKey || '';
+  state.groqKey = saved.groqKey || '';
+  state.selectedProvider = saved.provider || 'Gemini';
+  state.selectedModel = saved.model || 'gemini-2.5-flash';
+  providerLabel.textContent = state.selectedProvider;
+  populateModels(state.selectedProvider);
+  apiKeyInput.value = state.selectedProvider==='Gemini' ? state.geminiKey : state.groqKey;
+}
+function saveKeysToStorage() {
+  localStorage.setItem('wm_keys', JSON.stringify({
+    geminiKey: state.geminiKey,
+    groqKey: state.groqKey,
+    provider: state.selectedProvider,
+    model: state.selectedModel
+  }));
+}
+loadKeysFromStorage();
+saveApiBtn.addEventListener('click', saveKeysToStorage);
+
+// Sliders
+const titleLimitSlider = $('titleLimitSlider'), descLimitSlider = $('descLimitSlider'), keywordsLimitSlider = $('keywordsLimitSlider');
+const titleLimitVal = $('titleLimitVal'), descLimitVal = $('descLimitVal'), keywordsLimitVal = $('keywordsLimitVal');
+titleLimitSlider.addEventListener('input', ()=>{ state.titleCharLimit=parseInt(titleLimitSlider.value); titleLimitVal.textContent=state.titleCharLimit; });
+descLimitSlider.addEventListener('input', ()=>{ state.descCharLimit=parseInt(descLimitSlider.value); descLimitVal.textContent=state.descCharLimit; });
+keywordsLimitSlider.addEventListener('input', ()=>{ state.keywordsLimit=parseInt(keywordsLimitSlider.value); keywordsLimitVal.textContent=state.keywordsLimit; });
+$('blacklistInput').addEventListener('input', e => state.blacklistWords = e.target.value);
+$('conceptInput').addEventListener('input', e => state.promptConcept = e.target.value);
+
+// ---------- Generate Metadata (Online only) ----------
+$('generateMetaBtn').addEventListener('click', async function() {
+  if (state.isGenerating) {
+    state.isGenerating = false;
+    this.innerHTML = '<span class="material-icons">auto_awesome</span> GENERATE METADATA';
+    showToast('Dibatalkan');
+    return;
+  }
+  const selected = state.images.filter(i=>i.selected);
+  let target = null;
+  if (selected.length===1 && state.selectedProvider==='Gemini') target = selected[0];
+  const concept = state.promptConcept.trim();
+  if (!concept && !target) { showToast('Masukkan konsep atau pilih satu gambar'); return; }
+  const provider = state.selectedProvider;
+  const apiKey = provider==='Gemini' ? state.geminiKey : state.groqKey;
+  if (!apiKey) { showToast(`Masukkan API Key ${provider}`); return; }
+  state.isGenerating = true;
+  this.innerHTML = '⏳ Cancel';
+  try {
+    let result;
+    if (target) result = await generateMetadata(concept, provider, apiKey, state.selectedModel, target);
+    else result = await generateMetadata(concept, provider, apiKey, state.selectedModel, null);
+    $('titleInput').value = result.title || '';
+    $('descInput').value = result.description || '';
+    $('keywordsInput').value = result.keywords || '';
+    state.title = result.title || '';
+    state.description = result.description || '';
+    state.keywords = result.keywords || '';
+    if (target) {
+      target.individualTitle = result.title || '';
+      target.individualDescription = result.description || '';
+      target.individualKeywords = result.keywords || '';
+      renderImages();
+    }
+    showToast('Metadata berhasil digenerate');
+  } catch(e) { showToast('Error: '+e.message); }
+  state.isGenerating = false;
+  this.innerHTML = '<span class="material-icons">auto_awesome</span> GENERATE METADATA';
+});
+
+// Single generate
+async function generateSingle(id) {
+  const img = state.images.find(i=>i.id===id);
+  if (!img) return;
+  if (state.selectedProvider!=='Gemini') { showToast('Analisis gambar hanya dengan Gemini'); return; }
+  if (!state.geminiKey) { showToast('Masukkan API Key Gemini'); return; }
+  if (img.isGenerating) { img.isGenerating=false; renderImages(); return; }
+  img.isGenerating=true; renderImages();
+  try {
+    const result = await generateMetadata(state.promptConcept, 'Gemini', state.geminiKey, state.selectedModel, img);
+    img.individualTitle = result.title||'';
+    img.individualDescription = result.description||'';
+    img.individualKeywords = result.keywords||'';
+    const sel = state.images.filter(i=>i.selected);
+    if (sel.length===1 && sel[0].id===id) {
+      $('titleInput').value = result.title||'';
+      $('descInput').value = result.description||'';
+      $('keywordsInput').value = result.keywords||'';
+      state.title = result.title||'';
+      state.description = result.description||'';
+      state.keywords = result.keywords||'';
+    }
+    showToast('Metadata siap untuk '+img.name);
+  } catch(e) { showToast('Error: '+e.message); }
+  img.isGenerating=false; renderImages();
+}
+
+// Inject single
+async function injectSingle(id) {
+  const img = state.images.find(i=>i.id===id);
+  if (!img) return;
+  const title = img.individualTitle || state.title || '';
+  const desc = img.individualDescription || state.description || '';
+  const kwStr = img.individualKeywords || state.keywords || '';
+  const creator = img.individualCreator || state.creator || '';
+  if (!title && !desc && !kwStr) { showToast('Isi metadata'); return; }
+  const kwList = kwStr.split(',').map(k=>k.trim()).filter(k=>k);
+  const xmp = generateXmpXml(title, desc, kwList, creator);
+  let bytes = img.bytes;
+  try {
+    if (img.fileType==='jpeg') bytes = injectXmpIntoJpeg(bytes, xmp);
+    else if (img.fileType==='png') bytes = injectXmpIntoPng(bytes, xmp);
+    else if (img.fileType==='eps') {
+      const text = new TextDecoder('utf-8').decode(bytes);
+      bytes = new TextEncoder().encode(injectXmpIntoEps(text, xmp)).buffer;
+    } else if (img.fileType==='svg') {
+      const text = new TextDecoder('utf-8').decode(bytes);
+      bytes = new TextEncoder().encode(injectXmpIntoSvg(text, xmp)).buffer;
+    }
+    img.injectedBytes = bytes;
+    img.hasMetadata = true;
+    showToast('Inject berhasil');
+  } catch(e) { showToast('Inject gagal: '+e.message); }
+  renderImages();
+}
+
+// Download single
+function downloadSingle(id) {
+  const img = state.images.find(i=>i.id===id);
+  if (!img) return;
+  const bytes = img.injectedBytes || img.bytes;
+  if (!bytes) { showToast('Tidak ada data'); return; }
+  const blob = new Blob([bytes], { type: img.mimeType || 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=img.name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Inject All
+$('injectAllBtn').addEventListener('click', async ()=>{
+  const selected = state.images.filter(i=>i.selected);
+  if (selected.length===0) { showToast('Pilih gambar'); return; }
+  const title = state.title, desc = state.description, kwStr = state.keywords, creator = state.creator;
+  if (!title && !desc && !kwStr) { showToast('Isi metadata form'); return; }
+  const kwList = kwStr.split(',').map(k=>k.trim()).filter(k=>k);
+  const xmp = generateXmpXml(title, desc, kwList, creator);
+  let success=0;
+  for (const img of selected) {
+    try {
+      let bytes = img.bytes;
+      if (img.fileType==='jpeg') bytes = injectXmpIntoJpeg(bytes, xmp);
+      else if (img.fileType==='png') bytes = injectXmpIntoPng(bytes, xmp);
+      else if (img.fileType==='eps') {
+        const text = new TextDecoder('utf-8').decode(bytes);
+        bytes = new TextEncoder().encode(injectXmpIntoEps(text, xmp)).buffer;
+      } else if (img.fileType==='svg') {
+        const text = new TextDecoder('utf-8').decode(bytes);
+        bytes = new TextEncoder().encode(injectXmpIntoSvg(text, xmp)).buffer;
+      }
+      img.injectedBytes = bytes; img.hasMetadata = true; success++;
+    } catch(e) {}
+  }
+  showToast(`Inject selesai: ${success}/${selected.length} berhasil`);
+  renderImages();
+});
+
+// Download All
+$('downloadAllBtn').addEventListener('click', ()=>{
+  const selected = state.images.filter(i=>i.selected);
+  if (selected.length===0) { showToast('Pilih gambar'); return; }
+  for (const img of selected) downloadSingle(img.id);
+  showToast(`Mengunduh ${selected.length} file...`);
+});
+
+// Delete selected / Clear All
+$('deleteSelectedBtn').addEventListener('click', ()=>{
+  state.images = state.images.filter(i=>!i.selected);
+  renderImages(); updateFormFromSelection(); showToast('Gambar terpilih dihapus');
+});
+$('clearAllBtn').addEventListener('click', ()=>{
+  state.images = []; renderImages(); showToast('Semua gambar dibersihkan');
+});
+
+// Inject & Download main form
+$('injectBtn').addEventListener('click', ()=>{
+  const selected = state.images.filter(i=>i.selected);
+  if (selected.length===0) { showToast('Pilih gambar'); return; }
+  const title = $('titleInput').value, desc = $('descInput').value, kwStr = $('keywordsInput').value, creator = $('creatorInput').value;
+  if (!title && !desc && !kwStr) { showToast('Isi metadata'); return; }
+  const kwList = kwStr.split(',').map(k=>k.trim()).filter(k=>k);
+  const xmp = generateXmpXml(title, desc, kwList, creator);
+  let success=0;
+  for (const img of selected) {
+    try {
+      let bytes = img.bytes;
+      if (img.fileType==='jpeg') bytes = injectXmpIntoJpeg(bytes, xmp);
+      else if (img.fileType==='png') bytes = injectXmpIntoPng(bytes, xmp);
+      else if (img.fileType==='eps') {
+        const text = new TextDecoder('utf-8').decode(bytes);
+        bytes = new TextEncoder().encode(injectXmpIntoEps(text, xmp)).buffer;
+      } else if (img.fileType==='svg') {
+        const text = new TextDecoder('utf-8').decode(bytes);
+        bytes = new TextEncoder().encode(injectXmpIntoSvg(text, xmp)).buffer;
+      }
+      img.injectedBytes = bytes; img.hasMetadata = true; success++;
+    } catch(e) {}
+  }
+  showToast(`Inject selesai: ${success}/${selected.length} berhasil`);
+  renderImages();
+});
+$('downloadBtn').addEventListener('click', ()=>{
+  const selected = state.images.filter(i=>i.selected);
+  if (selected.length===0) { showToast('Pilih gambar'); return; }
+  for (const img of selected) downloadSingle(img.id);
+  showToast(`Mengunduh ${selected.length} file...`);
+});
+
+// Privacy
+$('privacyLink').addEventListener('click', e=>{ e.preventDefault(); $('privacyOverlay').style.display='flex'; });
+$('closePrivacyBtn').addEventListener('click', ()=> $('privacyOverlay').style.display='none');
+$('closePrivacyBtn2').addEventListener('click', ()=> $('privacyOverlay').style.display='none');
+
+// ---------- Init ----------
+renderImages();
+updateFormFromSelection();
+console.log('War Machine Hybrid Web (Online Only) siap!');
+</script>
+</body>
+  </html>
