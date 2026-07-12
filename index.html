@@ -6,7 +6,7 @@
   <title>War Machine Hybrid - Web</title>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
   <style>
-    /* --- RESET & GLOBAL --- */
+    /* ===== RESET & GLOBAL ===== */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Roboto, sans-serif;
@@ -17,7 +17,7 @@
     }
     .container { max-width: 800px; margin: 0 auto; }
 
-    /* --- HEADER --- */
+    /* ===== HEADER ===== */
     .header {
       background: #F25C05;
       border-radius: 0 0 16px 16px;
@@ -46,7 +46,7 @@
     }
     .header p { font-weight: 700; font-size: 13px; opacity: 0.95; margin-top: 2px; }
 
-    /* --- CARDS --- */
+    /* ===== CARDS ===== */
     .card {
       border-radius: 12px;
       padding: 16px;
@@ -79,26 +79,103 @@
     .card-blue .card-title { color: #00A8FF; }
     .card-white .card-title { color: #00A8FF; }
 
-    /* --- LABEL & INPUT --- */
-    .label-small { font-weight: 600; font-size: 12px; color: #4B5563; display: block; margin: 4px 0 2px; }
-    .label-white { font-weight: 600; font-size: 12px; color: #9CA3AF; display: block; margin: 4px 0 2px; }
-    input, textarea, select {
+    /* ===== FLOATING LABEL ===== */
+    .field-group {
+      position: relative;
+      margin-top: 8px;
       width: 100%;
-      padding: 10px 12px;
+    }
+    .field-group .floating-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 14px;
+      color: #6B7280;
+      transition: all 0.2s ease;
+      pointer-events: none;
+      background: transparent;
+      padding: 0 4px;
+      z-index: 1;
+    }
+    .field-group .floating-label.active {
+      top: -10px;
+      left: 8px;
+      font-size: 11px;
+      color: #F25C05;
+      background: #fff;
+      padding: 0 4px;
+      font-weight: 600;
+    }
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      padding: 14px 12px 10px 12px;
       border-radius: 6px;
       border: 1.5px solid #ccc;
       font-size: 14px;
       background: #fff;
       color: #1F2937;
       transition: border 0.2s;
+      outline: none;
+      font-family: inherit;
+      resize: vertical;
     }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: #F25C05; }
-    textarea { resize: vertical; font-family: inherit; }
+    .field-group input:focus,
+    .field-group textarea:focus {
+      border-color: #F25C05;
+    }
+    .field-group input:focus ~ .floating-label,
+    .field-group textarea:focus ~ .floating-label,
+    .field-group input:not(:placeholder-shown) ~ .floating-label,
+    .field-group textarea:not(:placeholder-shown) ~ .floating-label {
+      top: -10px;
+      left: 8px;
+      font-size: 11px;
+      color: #F25C05;
+      background: #fff;
+      padding: 0 4px;
+      font-weight: 600;
+    }
+    .field-group .counter {
+      font-size: 12px;
+      color: #6B7280;
+      text-align: right;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .field-group .counter.warning { color: #F59E0B; }
+    .field-group .counter.danger { color: #EF4444; }
+
+    /* Untuk field di dalam card biru (individual metadata) */
+    .card-blue .field-group input,
+    .card-blue .field-group textarea {
+      background: #0F172A;
+      color: #22C55E;
+      border-color: #4B5563;
+    }
+    .card-blue .field-group input:focus,
+    .card-blue .field-group textarea:focus {
+      border-color: #22C55E;
+    }
+    .card-blue .field-group .floating-label {
+      color: #9CA3AF;
+    }
+    .card-blue .field-group input:focus ~ .floating-label,
+    .card-blue .field-group textarea:focus ~ .floating-label,
+    .card-blue .field-group input:not(:placeholder-shown) ~ .floating-label,
+    .card-blue .field-group textarea:not(:placeholder-shown) ~ .floating-label {
+      color: #22C55E;
+      background: #101932;
+    }
+
+    /* ===== LABEL & INPUT ===== */
+    .label-small { font-weight: 600; font-size: 12px; color: #4B5563; display: block; margin: 4px 0 2px; }
+    .label-white { font-weight: 600; font-size: 12px; color: #9CA3AF; display: block; margin: 4px 0 2px; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .row > * { flex: 1; min-width: 120px; }
     .row .shrink { flex: 0 1 auto; }
 
-    /* --- BUTTONS --- */
+    /* ===== BUTTONS ===== */
     .btn {
       border: none;
       border-radius: 6px;
@@ -138,12 +215,21 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* --- MODE BUTTONS --- */
+    /* ===== MODE BUTTONS ===== */
     .mode-group { display: flex; gap: 8px; margin: 8px 0; }
-    .mode-group .btn { flex: 1; background: rgba(0,168,255,0.15); color: #00A8FF; border: 1.2px solid #00A8FF; }
-    .mode-group .btn.active { background: #F25C05; color: #fff; border-color: #F25C05; }
+    .mode-group .btn {
+      flex: 1;
+      background: rgba(0,168,255,0.15);
+      color: #00A8FF;
+      border: 1.2px solid #00A8FF;
+    }
+    .mode-group .btn.active {
+      background: #F25C05;
+      color: #fff;
+      border-color: #F25C05;
+    }
 
-    /* --- API KEY INPUT --- */
+    /* ===== API KEY INPUT ===== */
     .api-key-wrapper {
       display: flex;
       align-items: center;
@@ -189,7 +275,7 @@
       min-height: 44px;
     }
 
-    /* --- SLIDER WITH VALUE --- */
+    /* ===== SLIDER ===== */
     .slider-row {
       display: flex;
       align-items: center;
@@ -231,18 +317,7 @@
       text-align: right;
     }
 
-    /* --- COUNTER --- */
-    .field-with-counter { display: flex; flex-direction: column; gap: 2px; }
-    .field-with-counter .counter {
-      font-size: 12px;
-      color: #6B7280;
-      text-align: right;
-      font-weight: 500;
-    }
-    .field-with-counter .counter.warning { color: #F59E0B; }
-    .field-with-counter .counter.danger { color: #EF4444; }
-
-    /* --- IMAGE GRID --- */
+    /* ===== IMAGE GRID ===== */
     .image-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
     .image-item {
       background: #101932;
@@ -278,31 +353,58 @@
       border-radius: 0 0 0 4px;
     }
     .image-thumb .badge.svg { background: rgba(15,118,110,0.85); }
-    .image-meta { flex: 1; min-width: 200px; }
-    .image-meta .row-actions {
+
+    .image-meta {
+      flex: 1;
+      min-width: 200px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 6px;
-      margin-top: 8px;
+    }
+    .image-meta .meta-header {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
     }
-    .image-meta .row-actions .btn { font-size: 11px; padding: 6px 12px; min-height: 34px; }
-    .image-meta .field-with-counter input,
-    .image-meta .field-with-counter textarea {
-      background: #0F172A;
-      color: #22C55E;
-      border-color: #4B5563;
+    .image-meta .meta-header .label {
+      color: #00A8FF;
+      font-weight: 700;
       font-size: 12px;
-      padding: 6px 8px;
     }
-    .image-meta .field-with-counter input:focus,
-    .image-meta .field-with-counter textarea:focus { border-color: #22C55E; }
-    .image-meta .field-with-counter textarea { height: 50px; }
-    .image-meta .counter { color: #9CA3AF; font-size: 10px; }
-    .checkbox-wrap { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .image-meta .meta-header .btn-clear {
+      background: none;
+      border: none;
+      color: #EF4444;
+      cursor: pointer;
+      padding: 0 4px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+    }
+    .image-meta .meta-header .btn-clear:hover { color: #c93030; }
+
+    .image-meta .action-row {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .image-meta .action-row .btn {
+      font-size: 11px;
+      padding: 6px 16px;
+      min-height: 34px;
+      flex: 0 1 auto;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
     .checkbox-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: #00A8FF; }
 
-    /* --- PROGRESS --- */
+    /* ===== PROGRESS ===== */
     .progress-wrap { margin-top: 12px; }
     .progress-bar { height: 8px; border-radius: 4px; background: #E5E7EB; overflow: hidden; }
     .progress-bar .fill { height: 100%; width: 0%; background: #22C55E; transition: width 0.3s; }
@@ -315,7 +417,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* --- FLOATING INDICATOR --- */
+    /* ===== FLOATING INDICATOR ===== */
     #floatingIndicator {
       position: fixed;
       top: 16px;
@@ -343,7 +445,7 @@
       animation: spin 0.8s linear infinite;
     }
 
-    /* --- TOAST --- */
+    /* ===== TOAST ===== */
     .toast {
       position: fixed;
       bottom: 30px;
@@ -366,7 +468,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* --- FOOTER --- */
+    /* ===== FOOTER ===== */
     .footer {
       background: #F25C05;
       padding: 12px;
@@ -379,7 +481,7 @@
     .footer a { color: #fff; font-weight: 700; text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
 
-    /* --- PETUNJUK --- */
+    /* ===== PETUNJUK ===== */
     .petunjuk-box {
       margin-top: 12px;
       background: #F3F4F6;
@@ -390,15 +492,10 @@
       line-height: 1.5;
     }
     .petunjuk-box strong { color: #1F2937; }
-    .petunjuk-box .link-api {
-      color: #2563EB;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
+    .petunjuk-box .link-api { color: #2563EB; font-weight: 700; cursor: pointer; text-decoration: none; }
     .petunjuk-box .link-api:hover { text-decoration: underline; }
 
-    /* --- RESPONSIVE --- */
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 600px) {
       .image-item { flex-direction: column; align-items: stretch; }
       .image-thumb { width: 100%; height: auto; aspect-ratio: 1/1; }
@@ -408,6 +505,8 @@
       .api-key-wrapper .btn-save { width: 100%; }
       .slider-row { flex-wrap: wrap; }
       .slider-row label { min-width: 50px; }
+      .image-meta .action-row { justify-content: stretch; }
+      .image-meta .action-row .btn { flex: 1; }
     }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0F172A; }
@@ -416,7 +515,9 @@
 </head>
 <body>
 <div class="container" id="app">
+  <!-- Toast -->
   <div id="toast" class="toast"></div>
+  <!-- Floating Indicator -->
   <div id="floatingIndicator"><div class="spinner-small"></div><span id="floatingText">Processing...</span></div>
 
   <!-- HEADER -->
@@ -426,9 +527,9 @@
     <p>Inject Metadata + Auto Metadata</p>
   </header>
 
-  <!-- ============================================================ -->
-  <!-- CARD AUTO METADATA AI (Persis seperti asli)                    -->
-  <!-- ============================================================ -->
+  <!-- ========================================================= -->
+  <!-- CARD AUTO METADATA AI                                      -->
+  <!-- ========================================================= -->
   <div class="card card-orange">
     <div class="card-title">AUTO METADATA AI</div>
 
@@ -446,7 +547,7 @@
       <label class="label-small" id="apiLabel">API Key Gemini</label>
       <div class="api-key-wrapper">
         <div class="input-group">
-          <input type="password" id="apiKeyInput" placeholder="Masukkan API Key..." />
+          <input type="password" id="apiKeyInput" placeholder=" " />
           <button class="icon-btn" id="toggleApiKeyBtn" title="Tampilkan/Sembunyikan">👁</button>
           <button class="icon-btn clear-btn" id="clearApiKeyBtn" title="Hapus" style="display:none;">✕</button>
         </div>
@@ -454,10 +555,9 @@
       </div>
     </div>
 
-    <!-- Metadata Configuration (Slider) -->
+    <!-- Metadata Configuration (slider) -->
     <div style="margin-top: 12px;">
       <label class="label-small" style="font-weight:700; color:#1F2937;">Metadata Configuration</label>
-
       <div class="slider-row">
         <label>Title Limit:</label>
         <input type="range" id="titleLimitSlider" min="50" max="200" value="200" />
@@ -476,10 +576,16 @@
     </div>
 
     <!-- Blacklist Words -->
-    <input type="text" id="blacklistInput" placeholder="Blacklist Words" style="margin-top:8px; width:100%; padding:10px 12px; border-radius:6px; border:1.5px solid #ccc; font-size:14px;" />
+    <div class="field-group" style="margin-top:8px;">
+      <input type="text" id="blacklistInput" placeholder=" " />
+      <label class="floating-label" for="blacklistInput">Blacklist Words</label>
+    </div>
 
     <!-- Kata Kunci Inti -->
-    <textarea id="conceptInput" rows="2" placeholder="Kata Kunci Inti / Deskripsi Singkat" style="margin-top:6px; width:100%; padding:10px 12px; border-radius:6px; border:1.5px solid #ccc; font-size:14px; resize:vertical;"></textarea>
+    <div class="field-group" style="margin-top:6px;">
+      <textarea id="conceptInput" rows="2" placeholder=" "></textarea>
+      <label class="floating-label" for="conceptInput">Kata Kunci Inti / Deskripsi Singkat</label>
+    </div>
 
     <!-- GENERATE METADATA -->
     <button class="btn btn-primary btn-block" id="generateMetaBtn" style="margin-top:10px; height:44px; font-size:14px;">
@@ -498,9 +604,9 @@
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- CARD METADATA INJECTOR                                        -->
-  <!-- ============================================================ -->
+  <!-- ========================================================= -->
+  <!-- CARD METADATA INJECTOR                                    -->
+  <!-- ========================================================= -->
   <div class="card card-blue">
     <div class="card-title">METADATA INJECTOR</div>
 
@@ -532,25 +638,38 @@
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- CARD METADATA INPUT                                          -->
-  <!-- ============================================================ -->
+  <!-- ========================================================= -->
+  <!-- CARD METADATA INPUT                                       -->
+  <!-- ========================================================= -->
   <div class="card card-white">
     <div class="card-title">METADATA INPUT</div>
 
-    <div class="field-with-counter">
-      <input type="text" id="titleInput" placeholder="Title (Judul)" />
+    <!-- Title -->
+    <div class="field-group">
+      <input type="text" id="titleInput" placeholder=" " />
+      <label class="floating-label" for="titleInput">Title (Judul)</label>
       <span class="counter" id="titleCounter">0 / 200</span>
     </div>
-    <div class="field-with-counter" style="margin-top:8px;">
-      <textarea id="descInput" rows="3" placeholder="Description (Deskripsi)"></textarea>
+
+    <!-- Description -->
+    <div class="field-group" style="margin-top:8px;">
+      <textarea id="descInput" rows="3" placeholder=" "></textarea>
+      <label class="floating-label" for="descInput">Description (Deskripsi)</label>
       <span class="counter" id="descCounter">0 / 200</span>
     </div>
-    <div class="field-with-counter" style="margin-top:8px;">
-      <textarea id="keywordsInput" rows="4" placeholder="Keywords (pisahkan dengan koma)"></textarea>
+
+    <!-- Keywords -->
+    <div class="field-group" style="margin-top:8px;">
+      <textarea id="keywordsInput" rows="4" placeholder=" "></textarea>
+      <label class="floating-label" for="keywordsInput">Keywords (pisahkan dengan koma)</label>
       <span class="counter" id="keywordsCounter">0 keywords</span>
     </div>
-    <input type="text" id="creatorInput" placeholder="Creator / Author" style="margin-top:8px; width:100%; padding:10px 12px; border-radius:6px; border:1.5px solid #ccc; font-size:14px;" />
+
+    <!-- Creator -->
+    <div class="field-group" style="margin-top:8px;">
+      <input type="text" id="creatorInput" placeholder=" " />
+      <label class="floating-label" for="creatorInput">Creator / Author (Pencipta)</label>
+    </div>
 
     <div class="row" style="margin-top:12px;">
       <button class="btn btn-green" id="injectBtn" style="flex:1;">INJECT</button>
@@ -564,7 +683,7 @@
       <a href="https://masbonet.blogspot.com/?m=1" target="_blank">www.masbonet.com</a>
       <span> • Designed by Irwan Setiadi • </span>
       <a href="#" id="privacyLink">Privacy Policy</a>
-      <span> • war machine hybrid web v2.5</span>
+      <span> • war machine hybrid web v3.1</span>
     </div>
   </footer>
 </div>
@@ -589,7 +708,7 @@
 
 <script>
 // ============================================================
-//  WAR MACHINE HYBRID — WEB (PERSIS SEPERTI ANDROID)
+//  WAR MACHINE HYBRID — WEB v3.1 (Floating Label + Border Orange)
 // ============================================================
 
 // ---------- STATE ----------
@@ -613,6 +732,8 @@ const state = {
   keywordsLimit: 49,
   blacklistWords: '',
   nextId: 1,
+  globalProcessing: false,
+  globalProcessingText: '',
 };
 
 // ---------- DOM REFS ----------
@@ -637,7 +758,7 @@ function hideFloating() {
   floatingEl.style.display = 'none';
 }
 
-// ---------- COUNTERS ----------
+// ---------- COUNTERS (dengan floating label manual) ----------
 function updateTitleCounter() {
   const val = $('titleInput').value;
   const len = val.length;
@@ -645,6 +766,7 @@ function updateTitleCounter() {
   const el = $('titleCounter');
   el.textContent = `${len} / ${max}`;
   el.className = 'counter' + (len > max ? ' danger' : (len > max * 0.9 ? ' warning' : ''));
+  // floating label otomatis oleh CSS
 }
 function updateDescCounter() {
   const val = $('descInput').value;
@@ -663,12 +785,15 @@ function updateKeywordsCounter() {
   el.className = 'counter' + (count > max ? ' danger' : (count > max * 0.9 ? ' warning' : ''));
 }
 
+// ---------- BIND EVENTS ----------
 $('titleInput').addEventListener('input', () => { updateTitleCounter(); state.title = $('titleInput').value; });
 $('descInput').addEventListener('input', () => { updateDescCounter(); state.description = $('descInput').value; });
 $('keywordsInput').addEventListener('input', () => { updateKeywordsCounter(); state.keywords = $('keywordsInput').value; });
 $('creatorInput').addEventListener('input', () => { state.creator = $('creatorInput').value; });
+$('blacklistInput').addEventListener('input', e => state.blacklistWords = e.target.value);
+$('conceptInput').addEventListener('input', e => state.promptConcept = e.target.value);
 
-// ---------- API KEY INPUT ----------
+// ---------- API KEY ----------
 const apiKeyInput = $('apiKeyInput');
 const toggleApiKeyBtn = $('toggleApiKeyBtn');
 const clearApiKeyBtn = $('clearApiKeyBtn');
@@ -694,7 +819,6 @@ toggleApiKeyBtn.addEventListener('click', () => {
   }
 });
 
-// ---------- API KEY BUTTON STATUS ----------
 function updateApiSaveButton() {
   const provider = state.selectedProvider;
   const inputKey = apiKeyInput.value.trim();
@@ -1114,7 +1238,7 @@ Output valid JSON: {"title":"...","description":"...","keywords":"k1,k2,k3"}`;
   return { title: parsed.title||'', description: parsed.description||'', keywords: parsed.keywords||'' };
 }
 
-// ---------- UI RENDERING ----------
+// ---------- UI RENDERING (dengan floating label di individual metadata) ----------
 const imageGrid = $('imageGrid');
 const imageCounter = $('imageCounter');
 
@@ -1133,57 +1257,105 @@ function renderImages() {
     const border = hasMeta ? '#22C55E' : '#4B5563';
     const thumb = img.previewUrl ? `<img src="${img.previewUrl}" />` : (img.fileType==='eps'?'EPS':(img.fileType==='svg'?'SVG':''));
     const badge = img.fileType==='eps' ? '<span class="badge">EPS</span>' : (img.fileType==='svg' ? '<span class="badge svg">SVG</span>' : '');
+
+    // Floating label di individual metadata
+    const titleLen = img.individualTitle.length;
+    const titleLabel = titleLen > 0 ? `Title (${titleLen} character)` : 'Title';
+    const descLen = img.individualDescription.length;
+    const descLabel = descLen > 0 ? `Description (${descLen} character)` : 'Description';
+    const kwCount = img.individualKeywords.split(',').filter(k=>k.trim()).length;
+    const kwLabel = kwCount > 0 ? `Keywords (${kwCount})` : 'Keywords';
+
+    const genBtnText = img.isGenerating ? 'CANCEL' : 'GENERATE';
+    const genBtnClass = img.isGenerating ? 'btn-red' : 'btn-blue';
+
     html += `
       <div class="image-item" data-id="${img.id}">
-        <div class="image-thumb" style="border-color:${border};" onclick="toggleSelect(${img.id})">${thumb}${badge}</div>
+        <div class="image-thumb" style="border-color:${border};" onclick="toggleSelect(${img.id})">
+          ${thumb}${badge}
+        </div>
         <div class="image-meta">
           <div class="checkbox-wrap">
             <input type="checkbox" ${sel?'checked':''} onchange="toggleSelect(${img.id})" />
             <span style="font-size:12px;color:#aaa;">${img.name}</span>
           </div>
-          <div class="field-with-counter">
-            <input type="text" value="${escapeHtml(img.individualTitle)}" placeholder="Title" oninput="updateIndividualCounter(${img.id},'title',this.value)" />
-            <span class="counter" id="indTitleCounter_${img.id}">${img.individualTitle.length} / ${state.titleCharLimit}</span>
+          <div class="meta-header">
+            <span class="label">Individual Metadata</span>
+            <button class="btn-clear" onclick="clearIndividualMetadata(${img.id})" title="Hapus metadata individual">
+              <span class="material-icons" style="font-size:18px;">delete_outline</span>
+            </button>
           </div>
-          <div class="field-with-counter">
-            <textarea placeholder="Description" oninput="updateIndividualCounter(${img.id},'description',this.value)">${escapeHtml(img.individualDescription)}</textarea>
-            <span class="counter" id="indDescCounter_${img.id}">${img.individualDescription.length} / ${state.descCharLimit}</span>
+          <!-- Title -->
+          <div class="field-group">
+            <input type="text" value="${escapeHtml(img.individualTitle)}" placeholder=" " oninput="updateIndividualCounter(${img.id},'title',this.value)" />
+            <label class="floating-label">${titleLabel}</label>
+            <span class="counter" id="indTitleCounter_${img.id}"></span>
           </div>
-          <div class="field-with-counter">
-            <textarea placeholder="Keywords (koma)" oninput="updateIndividualCounter(${img.id},'keywords',this.value)">${escapeHtml(img.individualKeywords)}</textarea>
-            <span class="counter" id="indKeywordsCounter_${img.id}">${img.individualKeywords.split(',').filter(k=>k.trim()).length} keywords</span>
+          <!-- Description -->
+          <div class="field-group">
+            <textarea placeholder=" " oninput="updateIndividualCounter(${img.id},'description',this.value)">${escapeHtml(img.individualDescription)}</textarea>
+            <label class="floating-label">${descLabel}</label>
+            <span class="counter" id="indDescCounter_${img.id}"></span>
           </div>
-          <div class="row-actions">
-            <button class="btn btn-red" onclick="removeImage(${img.id})" style="padding:4px 8px;"><span class="material-icons" style="font-size:16px;">delete</span></button>
-            <button class="btn btn-blue" id="genSingle_${img.id}" onclick="generateSingle(${img.id})" style="padding:4px 12px;">${img.isGenerating ? '⏳' : 'GENERATE'}</button>
-            <button class="btn btn-green" id="injSingle_${img.id}" onclick="injectSingle(${img.id})" style="padding:4px 12px;" ${img.isInjecting ? 'disabled' : ''}>${img.isInjecting ? '⏳' : 'INJECT'}</button>
-            <button class="btn btn-primary" onclick="downloadSingle(${img.id})" style="padding:4px 8px;"><span class="material-icons" style="font-size:16px;">download</span></button>
+          <!-- Keywords -->
+          <div class="field-group">
+            <textarea placeholder=" " oninput="updateIndividualCounter(${img.id},'keywords',this.value)">${escapeHtml(img.individualKeywords)}</textarea>
+            <label class="floating-label">${kwLabel}</label>
+            <span class="counter" id="indKeywordsCounter_${img.id}"></span>
+          </div>
+          <div class="action-row">
+            <button class="btn ${genBtnClass}" id="genSingle_${img.id}" onclick="generateSingle(${img.id})" ${img.isGenerating?'':'disabled'}>
+              ${genBtnText}
+            </button>
+            <button class="btn btn-green" id="injSingle_${img.id}" onclick="injectSingle(${img.id})" ${img.isInjecting ? 'disabled' : ''}>
+              ${img.isInjecting ? '⏳' : 'INJECT'}
+            </button>
           </div>
         </div>
       </div>
     `;
   }
   imageGrid.innerHTML = html;
+  // Set initial counter values
+  for (const img of state.images) {
+    updateIndividualCounter(img.id, 'title', img.individualTitle);
+    updateIndividualCounter(img.id, 'description', img.individualDescription);
+    updateIndividualCounter(img.id, 'keywords', img.individualKeywords);
+  }
   updateCounter();
 }
 
 function updateIndividualCounter(id, field, value) {
   const img = state.images.find(i => i.id === id);
   if (!img) return;
+  const elTitle = $(`indTitleCounter_${id}`);
+  const elDesc = $(`indDescCounter_${id}`);
+  const elKw = $(`indKeywordsCounter_${id}`);
+
   if (field === 'title') {
     img.individualTitle = value;
-    const el = $(`indTitleCounter_${id}`);
-    if (el) el.textContent = `${value.length} / ${state.titleCharLimit}`;
+    if (elTitle) {
+      const len = value.length;
+      elTitle.textContent = len > 0 ? `Title (${len} character)` : 'Title';
+      // juga update floating label
+      const label = elTitle.parentElement.querySelector('.floating-label');
+      if (label) label.textContent = len > 0 ? `Title (${len} character)` : 'Title';
+    }
   } else if (field === 'description') {
     img.individualDescription = value;
-    const el = $(`indDescCounter_${id}`);
-    if (el) el.textContent = `${value.length} / ${state.descCharLimit}`;
+    if (elDesc) {
+      const len = value.length;
+      elDesc.textContent = len > 0 ? `Description (${len} character)` : 'Description';
+      const label = elDesc.parentElement.querySelector('.floating-label');
+      if (label) label.textContent = len > 0 ? `Description (${len} character)` : 'Description';
+    }
   } else if (field === 'keywords') {
     img.individualKeywords = value;
-    const el = $(`indKeywordsCounter_${id}`);
-    if (el) {
+    if (elKw) {
       const count = value.split(',').filter(k => k.trim()).length;
-      el.textContent = `${count} keywords`;
+      elKw.textContent = count > 0 ? `Keywords (${count})` : 'Keywords';
+      const label = elKw.parentElement.querySelector('.floating-label');
+      if (label) label.textContent = count > 0 ? `Keywords (${count})` : 'Keywords';
     }
   }
 }
@@ -1192,6 +1364,7 @@ function updateCounter() {
   const total=state.images.length, sel=state.images.filter(i=>i.selected).length;
   imageCounter.textContent = `${total} Images : ${sel} Selected`;
 }
+
 function toggleSelect(id) {
   const img = state.images.find(i=>i.id===id);
   if (!img) return;
@@ -1203,11 +1376,13 @@ function toggleSelect(id) {
   renderImages();
   updateFormFromSelection();
 }
+
 function removeImage(id) {
   state.images = state.images.filter(i=>i.id!==id);
   renderImages();
   updateFormFromSelection();
 }
+
 function updateFormFromSelection() {
   const sel = state.images.filter(i=>i.selected);
   if (sel.length===1) {
@@ -1219,6 +1394,27 @@ function updateFormFromSelection() {
       updateTitleCounter(); updateDescCounter(); updateKeywordsCounter();
     }
   }
+}
+
+function clearIndividualMetadata(id) {
+  const img = state.images.find(i=>i.id===id);
+  if (!img) return;
+  img.individualTitle = '';
+  img.individualDescription = '';
+  img.individualKeywords = '';
+  img.individualCreator = '';
+  renderImages();
+  const sel = state.images.filter(i=>i.selected);
+  if (sel.length===1 && sel[0].id===id) {
+    $('titleInput').value = '';
+    $('descInput').value = '';
+    $('keywordsInput').value = '';
+    state.title = '';
+    state.description = '';
+    state.keywords = '';
+    updateTitleCounter(); updateDescCounter(); updateKeywordsCounter();
+  }
+  showToast(`Metadata dibersihkan untuk ${img.name}`);
 }
 
 // ---------- UPLOAD ----------
@@ -1233,6 +1429,7 @@ $('uploadBtn').addEventListener('click', ()=>{
   };
   input.click();
 });
+
 async function addImageFile(file) {
   const name=file.name, ext=name.split('.').pop().toLowerCase();
   let fileType='jpeg';
@@ -1363,13 +1560,7 @@ kwSlider.addEventListener('input', ()=>{
   updateKeywordsCounter();
 });
 
-$('blacklistInput').addEventListener('input', e => state.blacklistWords = e.target.value);
-$('conceptInput').addEventListener('input', e => state.promptConcept = e.target.value);
-
-// Link API Key
-$('geminiApiLink').addEventListener('click', ()=>{
-  window.open('https://aistudio.google.com/app/apikey', '_blank');
-});
+$('geminiApiLink').addEventListener('click', ()=> window.open('https://aistudio.google.com/app/apikey', '_blank'));
 
 // ---------- GENERATE METADATA ----------
 $('generateMetaBtn').addEventListener('click', async function() {
@@ -1421,8 +1612,14 @@ async function generateSingle(id) {
   if (!img) return;
   if (state.selectedProvider!=='Gemini') { showToast('Analisis gambar hanya dengan Gemini'); return; }
   if (!state.geminiKey) { showToast('Masukkan API Key Gemini'); return; }
-  if (img.isGenerating) { img.isGenerating=false; renderImages(); return; }
-  img.isGenerating=true; renderImages();
+  if (img.isGenerating) {
+    img.isGenerating = false;
+    renderImages();
+    showToast('Dibatalkan');
+    return;
+  }
+  img.isGenerating = true;
+  renderImages();
   showFloating(`Analyzing ${img.name}...`);
   try {
     const result = await generateMetadata(state.promptConcept, 'Gemini', state.geminiKey, state.selectedModel, img);
@@ -1441,7 +1638,8 @@ async function generateSingle(id) {
     }
     showToast('Metadata siap untuk '+img.name);
   } catch(e) { showToast('Error: '+e.message); }
-  img.isGenerating=false; renderImages();
+  img.isGenerating = false;
+  renderImages();
   hideFloating();
 }
 
@@ -1479,18 +1677,14 @@ async function injectSingle(id) {
 
 // ---------- DOWNLOAD SINGLE ----------
 function downloadSingle(id) {
-  const img = state.images.find(i => i.id === id);
+  const img = state.images.find(i=>i.id===id);
   if (!img) return;
   const bytes = img.injectedBytes || img.bytes;
   if (!bytes) { showToast('Tidak ada data'); return; }
   const blob = new Blob([bytes], { type: img.mimeType || 'application/octet-stream' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = img.name;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.href=url; a.download=img.name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
   showToast(`✅ Disimpan ke WMH-Metainjector/${img.name}`);
 }
@@ -1599,7 +1793,7 @@ $('closePrivacyBtn2').addEventListener('click', ()=> $('privacyOverlay').style.d
 renderImages();
 updateFormFromSelection();
 updateApiSaveButton();
-console.log('War Machine Hybrid Web v2.5 — Persis seperti asli!');
+console.log('War Machine Hybrid Web v3.1 — Floating Label + Border Orange!');
 </script>
 </body>
-  </html>
+      </html>
